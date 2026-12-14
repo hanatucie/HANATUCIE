@@ -61,137 +61,11 @@
   .wrap{max-width:1112px;margin:0 auto;padding:24px 16px 48px}
 
 
-  /* ===== MỤC VIDEO VIRAL: 5 ô luân phiên, giống banner-slider của web mẫu ===== */
+  /* ===== MỤC TIÊU ĐỀ + LƯU Ý ===== */
   .vv-wrap{padding:0 25px;margin-bottom:8px}
-  .vv-stage-wrap{position:relative;overflow:hidden;padding:36px 0 52px}
-  .vv-stage{position:relative;width:100%;padding-top:34.875%} /* ô giữa rộng 62%, tỉ lệ 16:9 */
-  .vv-slide{
-    position:absolute;top:0;left:19%;width:62%;height:100%;
-    border-radius:16px;overflow:hidden;background:#000;
-    box-shadow:0 10px 40px rgba(0,0,0,.3);
-    transition:transform .5s ease,opacity .5s ease,filter .5s ease;
-    opacity:0;pointer-events:none;transform:scale(.6);filter:blur(1px) brightness(.5);z-index:0;
-  }
-  .vv-slide.pos-0{opacity:1;pointer-events:auto;transform:none;filter:none;z-index:10}
-  .vv-slide.pos-1,.vv-slide.pos-m1{opacity:.9;pointer-events:auto;cursor:pointer;z-index:2}
-  .vv-slide.pos-1{transform:translateX(62%) scale(.82)}
-  .vv-slide.pos-m1{transform:translateX(-62%) scale(.82)}
-  .vv-slide img.vv-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block;transition:transform .4s ease}
-  .vv-slide.pos-0:hover img.vv-thumb{transform:scale(1.03)}
-  .vv-play-btn{
-    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-    width:60px;height:60px;border-radius:50%;
-    background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
-    border:2px solid rgba(255,255,255,.85);color:#fff;
-    display:flex;align-items:center;justify-content:center;
-    z-index:24;transition:all .2s;box-shadow:0 8px 24px rgba(0,0,0,.45);
-    pointer-events:none;
-  }
-  .vv-slide.pos-0:hover .vv-play-btn{
-    transform:translate(-50%,-50%) scale(1.12);background:#fe2c55;border-color:#fe2c55;
-  }
-  .vv-play-btn svg{width:26px;height:26px;fill:currentColor;margin-left:3px}
-  .vv-tiktok-link{
-    position:absolute;
-    top:12px;
-    right:12px;
-    z-index:25;
-    background:rgba(0,0,0,.72);
-    backdrop-filter:blur(6px);
-    border:1px solid rgba(255,255,255,.25);
-    color:#fff;
-    text-decoration:none;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    padding:6px 12px;
-    border-radius:20px;
-    font-size:11.5px;
-    font-weight:700;
-    transition:all .2s;
-    box-shadow:0 4px 12px rgba(0,0,0,.35);
-  }
-  .vv-tiktok-link:hover{
-    background:#fe2c55;
-    border-color:#fe2c55;
-    transform:scale(1.05);
-  }
-  .vv-tiktok-link img{
-    width:14px;
-    height:14px;
-    filter:brightness(0) invert(1);
-  }
-  .vv-slide:not(.pos-0) .vv-tiktok-link{
-    opacity:.5;
-    pointer-events:none;
-  }
-  @media(max-width:640px){
-    .vv-tiktok-link{top:8px;right:8px;padding:5px 8px;font-size:10.5px}
-  }
-  .vv-caption-bar{
-    position:absolute;
-    bottom:0;
-    left:0;
-    right:0;
-    z-index:22;
-    background:linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.45) 60%, transparent 100%);
-    padding:28px 16px 12px;
-    color:#fff;
-    pointer-events:none;
-    display:flex;
-    flex-direction:column;
-    gap:2px;
-    text-align:left;
-    transition:opacity .3s;
-  }
-  .vv-caption-title{
-    font-size:13px;
-    font-weight:700;
-    color:#f8fafc;
-    line-height:1.4;
-    display:-webkit-box;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-    text-shadow:0 1px 4px rgba(0,0,0,.8);
-  }
-  .vv-caption-author{
-    font-size:11px;
-    color:#38bdf8;
-    font-weight:600;
-    text-shadow:0 1px 3px rgba(0,0,0,.8);
-  }
-  .vv-slide:not(.pos-0) .vv-caption-bar{
-    opacity:.35;
-  }
-  @media(max-width:640px){
-    .vv-caption-bar{padding:20px 10px 8px}
-    .vv-caption-title{font-size:11.5px;-webkit-line-clamp:1}
-    .vv-caption-author{font-size:10px}
-  }
-
-  .vv-ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:12px;
-    color:#c8cbe0;font-size:13px;background:linear-gradient(135deg,#25f4ee33,#fe2c5533 55%,#1f1f2a)}
-  .vv-slide.missing .vv-ph{display:flex}
-  .vv-slide.missing video{display:none}
-  .vv-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;
-    background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:20;
-    backdrop-filter:blur(4px);transition:background .3s}
-  .vv-nav:hover{background:rgba(0,0,0,.7)}
-  .vv-nav.prev{left:calc(19% + 12px)}.vv-nav.next{right:calc(19% + 12px)}
-  .vv-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;height:16px}
-  .vv-dots button{position:relative;width:28px;height:16px;border:0;background:none;padding:0;cursor:pointer}
-  .vv-dots button:before{content:"";position:absolute;top:50%;left:50%;width:6px;height:6px;background:#b5bbc4;border-radius:999px;
-    transform:translate(-50%,-50%);transition:width .25s,background-color .25s}
-  .vv-dots button.on:before{width:20px;background:#3f7fc4}
-  @media (max-width:768px){
-    .vv-stage{padding-top:45%}
-    .vv-slide{left:10%;width:80%}
-    .vv-slide.pos-1{transform:translateX(55%) scale(.82)}
-    .vv-slide.pos-m1{transform:translateX(-55%) scale(.82)}
-    .vv-nav{width:34px;height:34px;font-size:20px}
-    .vv-nav.prev{left:calc(10% + 6px)}.vv-nav.next{right:calc(10% + 6px)}
-  }
+  .note-box{background:rgba(148,163,184,.14);border:1px solid #e2e8f0;border-radius:12px;padding:14px 18px;margin:4px 0 16px;font-size:14px;line-height:1.65;color:#334155}
+  .note-box p{margin:4px 0}
+  .note-title{font-size:15px;font-weight:800;color:#1f2d3d}
 
   /* ===== MỤC LIÊN KẾT: copy kiểu .item-recommend của web mẫu ===== */
   .item-recommend-wrapper{width:100%;padding:5px 25px}
@@ -262,6 +136,10 @@
   .rent-qty b{min-width:24px;text-align:center;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9aa1b5}
   .rent-row.sel .rent-qty b{color:#0f172a}
   .rent-price{text-align:right;white-space:normal}
+  .rent-row.locked{cursor:not-allowed;background:#f6f7f9}
+  .rent-row.locked .rent-name,.rent-row.locked .rent-note{color:#a3a9ba;text-decoration:line-through}
+  .rent-row.locked .rent-price{color:#9aa1b5;font-weight:700;text-decoration:none}
+  .rent-card.locked .rent-head{color:#8a91a8}
 
   /* ===== ĐẶT ĐƠN & TẠO CODE ===== */
   .order-card{margin-top:18px;background:#fff;border:2px solid rgba(16,185,129,.4);border-radius:12px;padding:16px}
@@ -811,11 +689,14 @@
       <div class="service-section" style="margin-top:0">
         <h2 class="section-title">Pạch Live Mỗi tuần lúc 8h tối thứ 4,7 và chủ nhật. Ngoài ra sẽ có các buổi stream random nhé^^. Dưới đây là các video nổi bật và viral của Pạch</h2>
       </div>
-      <div class="vv-stage-wrap" id="vv-wrap">
-        <div class="vv-stage" id="vv-stage"></div>
-        <button class="vv-nav prev" id="vv-prev" aria-label="Video trước">&#8249;</button>
-        <button class="vv-nav next" id="vv-next" aria-label="Video sau">&#8250;</button>
-        <div class="vv-dots" id="vv-dots"></div>
+
+      <div class="note-box" id="sec-note">
+        <div class="note-title">📌 Lưu ý cứu acc</div>
+        <p>Ảo Ảnh Tận Thế, Kể Chuyện Hư Cấu, Sảnh Đường Lãng Quên: cả 3 content này đều <b>miễn phí</b>. Hãy gửi thẳng tài khoản, mật khẩu qua TikTok và chờ xác nhận.</p>
+        <p>Chỉ nhận cứu acc chính. Gửi acc clone với ý định cứu free sẽ bị food nón ánh sáng.</p>
+        <p>Các nội dung khác đều phải trả phí và có bảng giá rõ ràng bên dưới.</p>
+        <div class="note-title" style="margin-top:12px">💳 Mã QR bank</div>
+        <p>Gồm 2 loại: MoMo và ZyPage. Click vào bên dưới để lấy hoặc sao chép số tài khoản.</p>
       </div>
     </div>
 
@@ -981,9 +862,9 @@
 
   <!-- MỤC LỤC BÊN PHẢI (DESKTOP) -->
   <aside class="right-toc" id="right-toc" aria-label="Mục lục nhanh">
-    <button type="button" class="toc-btn" data-target="#sec-video" aria-label="Video Viral">
+    <button type="button" class="toc-btn" data-target="#sec-video" aria-label="Lưu ý">
       <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-      <span class="toc-tooltip">Video Viral</span>
+      <span class="toc-tooltip">Lưu ý</span>
     </button>
     <button type="button" class="toc-btn" data-target="#sec-links" aria-label="Liên kết">
       <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
@@ -1012,7 +893,7 @@
     <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
   </button>
   <div class="toc-mobile-menu" id="toc-mobile-menu" hidden>
-    <div class="toc-m-item" data-target="#sec-video"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Video Viral</div>
+    <div class="toc-m-item" data-target="#sec-video"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Lưu ý</div>
     <div class="toc-m-item" data-target="#sec-links"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Liên kết</div>
     <div class="toc-m-item" data-target="#sec-support"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Ủng hộ</div>
     <div class="toc-m-item" data-target="#sec-rent"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Dịch vụ cày thuê</div>
@@ -1022,132 +903,6 @@
 
   <div id="toast"></div>
   <script>
-    /* ===== VIDEO VIRAL: LINK TIKTOK (THẺ THÔNG MINH: THUMBNAIL + TIÊU ĐỀ + MỞ LINK) =====
-       Tiết kiệm 100% dung lượng 4G/5G, tải trang tức thì.
-       Bấm vào ô giữa sẽ chuyển thẳng đến video trên TikTok! */
-    var TIKTOK_VIDEOS = [
-      "https://www.tiktok.com/@hanatucie/video/7632363920933834005",
-      "https://www.tiktok.com/@hanatucie/video/7632363920933834005",
-      "https://www.tiktok.com/@hanatucie/video/7632363920933834005",
-      "https://www.tiktok.com/@hanatucie/video/7632363920933834005",
-      "https://www.tiktok.com/@hanatucie/video/7632363920933834005"
-    ];
-    var VV_AUTO_MS = 4000; /* thời gian tự chuyển ô (mili giây) */
-
-    (function(){
-      var stage=document.getElementById("vv-stage"), dotsBox=document.getElementById("vv-dots");
-      var n=TIKTOK_VIDEOS.length, cur=0, isHover=false, slides=[], dots=[];
-
-      TIKTOK_VIDEOS.forEach(function(url, i){
-        var s=document.createElement("div"); s.className="vv-slide";
-        
-        /* Ảnh bìa Thumbnail */
-        var img=document.createElement("img");
-        img.className="vv-thumb";
-        img.alt="TikTok Video";
-
-        /* Nút Play nổi ở giữa */
-        var playBtn=document.createElement("div");
-        playBtn.className="vv-play-btn";
-        playBtn.innerHTML='<svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>';
-
-        /* Nút chuyển đến chính link TikTok góc trên */
-        var a=document.createElement("a");
-        a.className="vv-tiktok-link";
-        a.href=url;
-        a.target="_blank";
-        a.rel="noopener";
-        a.title="Mở video trên TikTok";
-        a.innerHTML='<img src="images/tiktok.svg" alt="TikTok"><span>Xem trên TikTok</span>' +
-          '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
-
-        /* Thanh hiển thị tiêu đề video TikTok góc dưới */
-        var cap=document.createElement("div");
-        cap.className="vv-caption-bar";
-        cap.innerHTML='<span class="vv-caption-author">@hanatucie</span><span class="vv-caption-title">Đang tải video...</span>';
-
-        var ph=document.createElement("div"); ph.className="vv-ph"; ph.textContent="Đang tải thông tin TikTok...";
-        s.appendChild(ph);
-        s.appendChild(img);
-        s.appendChild(playBtn);
-        s.appendChild(cap);
-        s.appendChild(a);
-
-        /* Tự động lấy Thumbnail và Tiêu đề từ TikTok */
-        fetch("https://www.tikwm.com/api/?url=" + encodeURIComponent(url))
-          .then(function(res){ return res.json() })
-          .then(function(data){
-            if(data && data.data){
-              if(data.data.cover || data.data.origin_cover){
-                img.src = data.data.cover || data.data.origin_cover;
-              }
-              if(data.data.title){
-                cap.querySelector(".vv-caption-title").textContent = data.data.title;
-              }
-              if(data.data.author && data.data.author.nickname){
-                cap.querySelector(".vv-caption-author").textContent = "@" + data.data.author.nickname;
-              }
-              ph.style.display = "none";
-            }
-          })
-          .catch(function(){
-            /* Dự phòng qua oEmbed */
-            fetch("https://www.tiktok.com/oembed?url=" + encodeURIComponent(url))
-              .then(function(r){ return r.json() })
-              .then(function(oe){
-                if(oe && oe.thumbnail_url) img.src = oe.thumbnail_url;
-                if(oe && oe.title) cap.querySelector(".vv-caption-title").textContent = oe.title;
-                if(oe && oe.author_name) cap.querySelector(".vv-caption-author").textContent = "@" + oe.author_name;
-                ph.style.display = "none";
-              }).catch(function(){});
-          });
-
-        s.addEventListener("click", function(e){
-          if(e.target.closest(".vv-tiktok-link")) return; /* Nút góc đã có href */
-          if(i !== cur){
-            go(i);
-          } else {
-            /* Bấm vào ô giữa: mở thẳng đến video TikTok ở tab mới */
-            window.open(url, "_blank", "noopener,noreferrer");
-          }
-        });
-
-        stage.appendChild(s); slides.push(s);
-        var d=document.createElement("button"); d.setAttribute("aria-label","Video "+(i+1));
-        d.onclick=function(){go(i)}; dotsBox.appendChild(d); dots.push(d);
-      });
-
-      stage.addEventListener("mouseenter", function(){ isHover=true });
-      stage.addEventListener("mouseleave", function(){ isHover=false });
-
-      function render(){
-        slides.forEach(function(s,i){
-          var off=((i-cur+n+Math.floor(n/2))%n)-Math.floor(n/2);
-          s.classList.remove("pos-0","pos-1","pos-m1");
-          if(off===0) s.classList.add("pos-0");
-          else if(off===1) s.classList.add("pos-1");
-          else if(off===-1) s.classList.add("pos-m1");
-          dots[i].classList.toggle("on",i===cur);
-        });
-      }
-      function go(i){ cur=((i%n)+n)%n; render(); }
-      document.getElementById("vv-prev").onclick=function(){go(cur-1)};
-      document.getElementById("vv-next").onclick=function(){go(cur+1)};
-
-      /* Tự lướt liên tục; dừng khi rê chuột vào */
-      var timer=null;
-      function schedule(){
-        clearTimeout(timer);
-        timer=setTimeout(function(){
-          if(!isHover) go(cur+1); else schedule();
-        },VV_AUTO_MS);
-      }
-      var _go=go;
-      go=function(i){ _go(i); schedule(); };
-      schedule();
-      render();
-    })();
-
     /* STK MoMo: sửa số ở đây nếu đổi */
     var MOMO_STK = "PSP2604915600000040";
 
@@ -1195,15 +950,20 @@
       ['1 trận 5 Vàng 3 Sao (1 trận)',30000,'30K',''],
       ['1 trận 5 Vàng 3 Sao (đang trong chuỗi)',50000,'50K',''],
       ['Event 500 Ngọc',30000,'30K',''],
-      ['Event 1000 Ngọc',50000,'50K','']
+      ['Event 1000 Ngọc',50000,'50K',''],
+      ['Build theo yêu cầu (đã san phẳng hành tinh)',50000,'50K','đã san phẳng hành tinh'],
+      ['Build theo yêu cầu (chưa san phẳng hành tinh)',80000,'80K','chưa san phẳng hành tinh']
     ];
     /* nhóm hiển thị: [tiêu đề, [vị trí dòng đầu, vị trí dòng cuối] trong TAGS] */
     var GROUPS = [
+      ['PETIT PLANET',20,21],
       ['PACK DAILY & QUEST',0,2,[18,19]],   /* [18,19] = dòng thêm sau, nằm cuối TAGS nhưng hiện trong nhóm này */
-      ['RUSH MAP',3,7],
       ['ENDGAME CONTENT ACC CLONE',8,11],
-      ['CHẾ ĐỘ NGOÀI LỀ',12,17]
+      ['CHẾ ĐỘ NGOÀI LỀ',12,17],
+      ['RUSH MAP',3,7]
     ];
+    var LOCKED=[3,4,5,6,7];   /* Rush Map: ngừng nhận (chỉ cần xóa số khỏi danh sách để mở lại) */
+    function isLocked(i){ return LOCKED.indexOf(i)!==-1 }
     var TAG_BITS=24, QMAX=100n, QCAP=99;
     var B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';          /* bỏ I L O U cho khỏi nhầm */
     var TT='abcdefghijklmnopqrstuvwxyz0123456789_.';     /* ký tự hợp lệ của TikTok ID */
@@ -1240,21 +1000,29 @@
         var rows='', idx=[];
         for(var k=g[1];k<=g[2];k++) idx.push(k);
         if(g[3]) idx=idx.concat(g[3]);
+        var allLocked=idx.every(isLocked);
         idx.forEach(function(i){
+          if(isLocked(i)){
+            rows+='<div class="rent-row locked" data-i="'+i+'"><div class="rent-info"><span class="rent-name">'+esc(TAGS[i][0])+'</span>'+
+              (TAGS[i][3]?'<span class="rent-note">'+esc(TAGS[i][3])+'</span>':'')+'</div>'+
+              '<div class="rent-right"><span class="rent-price">Ngừng nhận</span></div></div>';
+            return;
+          }
           rows+='<div class="rent-row" data-i="'+i+'"><div class="rent-info"><span class="rent-name">'+esc(TAGS[i][0])+'</span>'+
             (TAGS[i][3]?'<span class="rent-note">'+esc(TAGS[i][3])+'</span>':'')+'</div>'+
             '<div class="rent-right"><span class="rent-price">'+esc(TAGS[i][2])+'</span>'+
             '<div class="rent-qty"><button type="button" data-act="dec" aria-label="Giảm">−</button><b>0</b>'+
             '<button type="button" data-act="inc" aria-label="Tăng">+</button></div></div></div>';
         });
-        return '<div class="rent-card"><div class="rent-head">'+esc(g[0])+'</div>'+rows+'</div>';
+        return '<div class="rent-card'+(allLocked?' locked':'')+'"><div class="rent-head">'+esc(g[0])+(allLocked?' — NGỪNG NHẬN':'')+'</div>'+rows+'</div>';
       }).join('');
     }
 
-    function setQty(i,v){ qtys[i]=Math.min(QCAP,Math.max(0,v)); updateOrderSummary(); }
+    function setQty(i,v){ if(isLocked(i)) return; qtys[i]=Math.min(QCAP,Math.max(0,v)); updateOrderSummary(); }
     $('#rent-grid').addEventListener('click',function(e){
       var row=e.target.closest('.rent-row'); if(!row) return;
       var i=+row.dataset.i, act=e.target.closest('[data-act]');
+      if(isLocked(i)) return;
       if(act) setQty(i,qtys[i]+(act.dataset.act==='inc'?1:-1));
       else setQty(i,qtys[i]>0?0:1);                      /* bấm vào dòng = chọn / bỏ chọn */
     });
@@ -1262,6 +1030,7 @@
     function paintRows(){
       document.querySelectorAll('#rent-grid .rent-row').forEach(function(el){
         var i=+el.dataset.i, q=qtys[i];
+        if(isLocked(i)) return;
         el.classList.toggle('sel',q>0);
         el.querySelector('.rent-qty b').textContent=q;
         el.querySelector('[data-act="dec"]').disabled=(q<=0);
@@ -1325,7 +1094,7 @@
     /* ===== TÌM KIẾM & GỢI Ý (AUTOCOMPLETE) ===== */
     var SEARCH_DATA = [
       { name: "Trình phát nhạc nền BGM Web Game", group: "Tiện ích", target: "#bgm-dock", tag: "BGM" },
-      { name: "Video Viral", group: "Mục chính", target: "#sec-video", tag: "Mục" },
+      { name: "Lưu ý cứu acc", group: "Mục chính", target: "#sec-note", tag: "Lưu ý" },
       { name: "Liên kết mạng xã hội & Bio", group: "Mục chính", target: "#sec-links", tag: "Mục" },
       { name: "Ủng hộ (Donate MoMo / ZyPage)", group: "Mục chính", target: "#sec-support", tag: "Mục" },
       { name: "QR MoMo (Sao chép STK)", group: "Ủng hộ", target: "#momo-card", tag: "MoMo" },
@@ -1341,11 +1110,11 @@
       { name: "Daily 1 Ngày (3K)", group: "PACK DAILY & QUEST", target: "[data-i='0']", tag: "3K" },
       { name: "Daily 1 Tháng (40K)", group: "PACK DAILY & QUEST", target: "[data-i='1']", tag: "40K" },
       { name: "Quest Vàng+Cam (40K)", group: "PACK DAILY & QUEST", target: "[data-i='2']", tag: "40K" },
-      { name: "Rush Map(Ngừng hoạt động): Trạm Herta (80K)", group: "RUSH MAP", target: "[data-i='3']", tag: "80K" },
-      { name: "Rush Map(Ngừng hoạt động): Jarilo V (200K)", group: "RUSH MAP", target: "[data-i='4']", tag: "200K" },
-      { name: "Rush Map(Ngừng hoạt động): Xianzhou Luofu (250K)", group: "RUSH MAP", target: "[data-i='5']", tag: "250K" },
-      { name: "Rush Map(Ngừng hoạt động): Penacony (350K)", group: "RUSH MAP", target: "[data-i='6']", tag: "350K" },
-      { name: "Rush Map(Ngừng hoạt động): Amphoreus (450K)", group: "RUSH MAP", target: "[data-i='7']", tag: "450K" },
+      { name: "Rush Map (Ngừng nhận): Trạm Herta (80K)", group: "RUSH MAP", target: "[data-i='3']", tag: "80K" },
+      { name: "Rush Map (Ngừng nhận): Jarilo V (200K)", group: "RUSH MAP", target: "[data-i='4']", tag: "200K" },
+      { name: "Rush Map (Ngừng nhận): Xianzhou Luofu (250K)", group: "RUSH MAP", target: "[data-i='5']", tag: "250K" },
+      { name: "Rush Map (Ngừng nhận): Penacony (350K)", group: "RUSH MAP", target: "[data-i='6']", tag: "350K" },
+      { name: "Rush Map (Ngừng nhận): Amphoreus (450K)", group: "RUSH MAP", target: "[data-i='7']", tag: "450K" },
       { name: "Endgame: Kể Chuyện Hư Cấu (60K)", group: "ENDGAME CONTENT", target: "[data-i='8']", tag: "60K" },
       { name: "Endgame: Sảnh Đường (60K)", group: "ENDGAME CONTENT", target: "[data-i='9']", tag: "60K" },
       { name: "Endgame: Ảo Ảnh Tận Thế (60K)", group: "ENDGAME CONTENT", target: "[data-i='10']", tag: "60K" },
@@ -1357,7 +1126,9 @@
       { name: "1 trận 5 Vàng 3 Sao (1 trận) 30K", group: "CHẾ ĐỘ NGOÀI LỀ", target: "[data-i='16']", tag: "30K" },
       { name: "1 trận 5 Vàng 3 Sao (chuỗi) 50K", group: "CHẾ ĐỘ NGOÀI LỀ", target: "[data-i='17']", tag: "50K" },
       { name: "Event 500 Ngọc (30K)", group: "PACK DAILY & QUEST", target: "[data-i='18']", tag: "30K" },
-      { name: "Event 1000 Ngọc (50K)", group: "PACK DAILY & QUEST", target: "[data-i='19']", tag: "50K" }
+      { name: "Event 1000 Ngọc (50K)", group: "PACK DAILY & QUEST", target: "[data-i='19']", tag: "50K" },
+      { name: "Petit Planet: Build theo yêu cầu, đã san phẳng hành tinh (50K)", group: "PETIT PLANET", target: "[data-i='20']", tag: "50K" },
+      { name: "Petit Planet: Build theo yêu cầu, chưa san phẳng hành tinh (80K)", group: "PETIT PLANET", target: "[data-i='21']", tag: "80K" }
     ];
 
     function cleanStr(s){
