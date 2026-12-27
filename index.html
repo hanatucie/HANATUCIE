@@ -1902,7 +1902,7 @@ img { display: block; max-width: 100%; }
 
   <!-- Ambient Video Backdrop -->
   <div class="bg-stage" id="bg-stage" aria-hidden="true">
-    <video id="bg-video" src="bg.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    <video id="bg-video" data-src="bg.mp4" muted loop playsinline preload="none"></video>
     <div class="bg-scrim"></div>
   </div>
 
@@ -2263,7 +2263,7 @@ img { display: block; max-width: 100%; }
       <svg class="stroke-only" id="bgm-collapse-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
     </button>
   </div>
-  <audio id="bgm-audio" preload="auto"></audio>
+  <audio id="bgm-audio" preload="none"></audio>
 
   <!-- Right Quick Nav (Desktop) -->
   <aside class="right-toc" id="right-toc" aria-label="Mục lục nhanh">
@@ -2340,13 +2340,39 @@ img { display: block; max-width: 100%; }
         });
       }
 
-      var videoPaused = false;
-      try { videoPaused = localStorage.getItem("tbm-bg-paused") === "1"; } catch(e) {}
+      var isMobileOrSaveData = (function(){
+        try {
+          if(navigator.connection && navigator.connection.saveData) return true;
+        } catch(e) {}
+        return window.matchMedia("(max-width: 768px)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+      })();
+      window.__tbmIsMobileOrSaveData = isMobileOrSaveData;
+      window.__tbmEnsureBgVideoSrc = function(){
+        if(!bgVideo) return false;
+        if(!bgVideo.getAttribute("src") && bgVideo.dataset.src){
+          bgVideo.setAttribute("src", bgVideo.dataset.src);
+          bgVideo.load();
+        }
+        return !!bgVideo.getAttribute("src");
+      };
+
+      var videoPaused = isMobileOrSaveData;
+      try {
+        var savedBg = localStorage.getItem("tbm-bg-paused");
+        if(savedBg === "1" || savedBg === "0"){
+          videoPaused = isMobileOrSaveData ? true : (savedBg === "1");
+        }
+      } catch(e) {}
       function applyVideoState(){
         if(!bgStage || !bgVideo) return;
         bgStage.classList.toggle("paused", videoPaused);
-        if(videoPaused) bgVideo.pause();
-        else bgVideo.play().catch(function(){});
+        if(videoPaused){
+          bgVideo.pause();
+          bgVideo.muted = true;
+        } else {
+          window.__tbmEnsureBgVideoSrc();
+          bgVideo.play().catch(function(){});
+        }
         if(bgToggle) bgToggle.style.opacity = videoPaused ? "0.55" : "1";
       }
       applyVideoState();
@@ -2941,11 +2967,13 @@ img { display: block; max-width: 100%; }
 
       if(!audio || !playBtn) return;
 
-      var curTrack = 0, isPlaying = false, userPaused = false, lastVol = 0.6;
-      var audioSource = "video";
+      var curTrack = 0, isPlaying = false, userPaused = true, lastVol = 0.6;
+      var audioSource = window.__tbmIsMobileOrSaveData ? "bgm" : "video";
       try {
         var savedSrc = localStorage.getItem("tbm-audio-source");
-        if(savedSrc === "bgm" || savedSrc === "video") audioSource = savedSrc;
+        if(savedSrc === "bgm" || savedSrc === "video"){
+          audioSource = window.__tbmIsMobileOrSaveData ? "bgm" : savedSrc;
+        }
       } catch(e) {}
 
       audio.volume = 0.6;
@@ -3019,6 +3047,7 @@ img { display: block; max-width: 100%; }
         if(audioSource === "video"){
           audio.pause();
           if(!bgVideo){ isPlaying = false; updateUI(); return; }
+          if(window.__tbmEnsureBgVideoSrc) window.__tbmEnsureBgVideoSrc();
           if(bgStage && bgStage.classList.contains("paused")){
             bgStage.classList.remove("paused");
             try { localStorage.setItem("tbm-bg-paused", "0"); } catch(e) {}
@@ -3175,17 +3204,7 @@ img { display: block; max-width: 100%; }
 
       loadTrack(0, false);
       updateUI();
-      playCurrent();
-
-      function unlockAutoplay(){
-        if(!isPlaying && !userPaused) playCurrent();
-        ['click', 'touchstart', 'keydown'].forEach(function(evt){
-          document.removeEventListener(evt, unlockAutoplay);
-        });
-      }
-      ['click', 'touchstart', 'keydown'].forEach(function(evt){
-        document.addEventListener(evt, unlockAutoplay, { passive: true, once: true });
-      });
+      /* Không tự động tải hoặc bật video/âm thanh khi mở trang để tránh tốn 4G/5G và bug tự bật trên điện thoại. */
     })();
   </script>
 </body>
